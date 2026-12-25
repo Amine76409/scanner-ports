@@ -36,4 +36,5 @@ var services = map[int]Service{
 	5173:  {"Vite (dev)", ""},
 	5432:  {"PostgreSQL", "Une base de données doit rester en local."},
 	5900:  {"VNC", "Écran à distance peu protégé : passe par un VPN."},
+	6379:  {"Redis", "Souvent sans mot de passe : garde-le en local."},
 }
