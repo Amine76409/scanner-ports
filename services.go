@@ -41,4 +41,5 @@ var services = map[int]Service{
 	8006:  {"Proxmox", ""},
 	8080:  {"HTTP (web, dev)", ""},
 	8443:  {"HTTPS (dev)", ""},
+	8888:  {"Jupyter", "Vérifie qu'un mot de passe est demandé."},
 }
