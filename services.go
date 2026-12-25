@@ -32,4 +32,5 @@ var services = map[int]Service{
 	3389:  {"Bureau à distance", "Très attaqué : passe par un VPN."},
 	5000:  {"Serveur de dev", ""},
 	5001:  {"Serveur de dev", ""},
+	5002:  {"Serveur de dev", ""},
 }
