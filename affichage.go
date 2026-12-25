@@ -16,3 +16,11 @@ const (
 	fin   = "\033[0m"
 )
 
+// couleur ajoute une couleur, sauf si NO_COLOR est defini
+func couleur(c, texte string) string {
+	if os.Getenv("NO_COLOR") != "" {
+		return texte
+	}
+	return c + texte + fin
+}
+
