@@ -25,4 +25,5 @@ var services = map[int]Service{
 	993:   {"IMAP chiffré", ""},
 	995:   {"POP3 chiffré", ""},
 	1433:  {"SQL Server", "Une base de données doit rester en local."},
+	1521:  {"Oracle", "Une base de données doit rester en local."},
 }
