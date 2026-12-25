@@ -18,4 +18,6 @@ var services = map[int]Service{
 	143:   {"IMAP (mail)", ""},
 	389:   {"LDAP", ""},
 	443:   {"HTTPS (web)", ""},
+	445:   {"SMB (partage Windows)", "À ne jamais ouvrir sur Internet."},
+	465:   {"SMTP chiffré", ""},
 }
