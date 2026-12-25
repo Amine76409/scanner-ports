@@ -38,4 +38,6 @@ var services = map[int]Service{
 	5900:  {"VNC", "Écran à distance peu protégé : passe par un VPN."},
 	6379:  {"Redis", "Souvent sans mot de passe : garde-le en local."},
 	8000:  {"Serveur de dev", ""},
+	8006:  {"Proxmox", ""},
+	8080:  {"HTTP (web, dev)", ""},
 }
