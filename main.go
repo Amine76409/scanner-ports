@@ -49,3 +49,12 @@ func arreter(err error) {
 	os.Exit(1)
 }
 
+func enregistrer(fichier, cible string, resultats []Resultat) error {
+	donnees, err := json.MarshalIndent(map[string]any{
+		"cible": cible, "date": time.Now().Format(time.RFC3339), "ouverts": resultats,
+	}, "", "  ")
+	if err != nil {
+		return err
+	}
+	return os.WriteFile(fichier, donnees, 0o644)
+}
