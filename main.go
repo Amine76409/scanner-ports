@@ -44,3 +44,8 @@ func main() {
 	}
 }
 
+func arreter(err error) {
+	fmt.Fprintln(os.Stderr, "Erreur :", err)
+	os.Exit(1)
+}
+
