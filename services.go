@@ -4,4 +4,5 @@ package main
 type Service struct{ Nom, Conseil string }
 
 var services = map[int]Service{
+	20:    {"FTP données", ""},
 }
