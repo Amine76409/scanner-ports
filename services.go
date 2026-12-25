@@ -22,4 +22,6 @@ var services = map[int]Service{
 	465:   {"SMTP chiffré", ""},
 	587:   {"SMTP (envoi)", ""},
 	631:   {"Imprimante (IPP)", ""},
+	993:   {"IMAP chiffré", ""},
+	995:   {"POP3 chiffré", ""},
 }
