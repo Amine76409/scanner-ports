@@ -22,3 +22,16 @@ func TestLirePorts(t *testing.T) {
 	}
 }
 
+func TestCible(t *testing.T) {
+	for _, ip := range []string{"127.0.0.1", "192.168.1.10", "10.0.0.5"} {
+		if _, err := verifierCible(ip); err != nil {
+			t.Errorf("%s devait être accepté : %v", ip, err)
+		}
+	}
+	for _, ip := range []string{"8.8.8.8", "1.1.1.1"} {
+		if _, err := verifierCible(ip); err == nil {
+			t.Errorf("%s devait être refusé", ip)
+		}
+	}
+}
+
