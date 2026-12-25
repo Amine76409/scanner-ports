@@ -24,3 +24,13 @@ func couleur(c, texte string) string {
 	return c + texte + fin
 }
 
+// barre affiche l'avancement sur une seule ligne
+func barre(fait, total int) {
+	const largeur = 40
+	plein := fait * largeur / total
+	fmt.Printf("\r  %s%s %3d %%", strings.Repeat("█", plein), strings.Repeat("░", largeur-plein), fait*100/total)
+	if fait == total {
+		fmt.Print("\r" + strings.Repeat(" ", largeur+12) + "\r")
+	}
+}
+
