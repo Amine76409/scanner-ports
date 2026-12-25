@@ -40,4 +40,5 @@ var services = map[int]Service{
 	8000:  {"Serveur de dev", ""},
 	8006:  {"Proxmox", ""},
 	8080:  {"HTTP (web, dev)", ""},
+	8443:  {"HTTPS (dev)", ""},
 }
