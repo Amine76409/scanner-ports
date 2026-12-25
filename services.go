@@ -17,4 +17,5 @@ var services = map[int]Service{
 	139:   {"NetBIOS", ""},
 	143:   {"IMAP (mail)", ""},
 	389:   {"LDAP", ""},
+	443:   {"HTTPS (web)", ""},
 }
