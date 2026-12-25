@@ -33,4 +33,5 @@ var services = map[int]Service{
 	5000:  {"Serveur de dev", ""},
 	5001:  {"Serveur de dev", ""},
 	5002:  {"Serveur de dev", ""},
+	5173:  {"Vite (dev)", ""},
 }
