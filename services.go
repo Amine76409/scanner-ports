@@ -42,4 +42,6 @@ var services = map[int]Service{
 	8080:  {"HTTP (web, dev)", ""},
 	8443:  {"HTTPS (dev)", ""},
 	8888:  {"Jupyter", "Vérifie qu'un mot de passe est demandé."},
+	9200:  {"Elasticsearch", "Souvent sans mot de passe : garde-le en local."},
+	27017: {"MongoDB", "Une base de données doit rester en local."},
 }
