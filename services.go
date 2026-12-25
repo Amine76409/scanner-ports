@@ -29,4 +29,5 @@ var services = map[int]Service{
 	2375:  {"Docker", "Sans mot de passe, c'est un accès total à la machine."},
 	3000:  {"Serveur de dev", ""},
 	3306:  {"MySQL", "Une base de données doit rester en local."},
+	3389:  {"Bureau à distance", "Très attaqué : passe par un VPN."},
 }
