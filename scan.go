@@ -100,3 +100,14 @@ func lire(c net.Conn, attente time.Duration) string {
 	return string(tampon[:n])
 }
 
+// resumerHTTP garde la 1re ligne et le nom du serveur
+func resumerHTTP(texte string) string {
+	lignes := strings.Split(texte, "\r\n")
+	for _, l := range lignes {
+		if strings.HasPrefix(strings.ToLower(l), "server:") {
+			return lignes[0] + ", " + strings.TrimSpace(l[7:])
+		}
+	}
+	return lignes[0]
+}
+
