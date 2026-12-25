@@ -64,3 +64,32 @@ func scanner(ip string, ports []int, ouvriers int, attente time.Duration, avance
 	}
 }
 
+// tester essaie de se connecter a un port
+func tester(ip string, port int, attente time.Duration) (Resultat, bool) {
+	adresse := net.JoinHostPort(ip, strconv.Itoa(port))
+	c, err := net.DialTimeout("tcp", adresse, attente)
+	if err != nil {
+		return Resultat{}, false // ferme ou filtre
+	}
+	defer c.Close()
+
+	s := services[port]
+	if s.Nom == "" {
+		s.Nom = "inconnu"
+	}
+	r := Resultat{Port: port, Service: s.Nom, Conseil: s.Conseil}
+
+	// certains services parlent en premier (SSH, FTP, MySQL...)
+	r.Reponse = lire(c, 400*time.Millisecond)
+	if r.Reponse == "" {
+		// sinon on pose une question comme un navigateur
+		fmt.Fprintf(c, "HEAD / HTTP/1.0\r\nHost: %s\r\n\r\n", ip)
+		r.Reponse = resumerHTTP(lire(c, 700*time.Millisecond))
+		if strings.HasPrefix(r.Reponse, "HTTP") && s.Nom == "inconnu" {
+			r.Service = "site web"
+		}
+	}
+	r.Reponse = propre(r.Reponse)
+	return r, true
+}
+
