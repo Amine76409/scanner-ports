@@ -111,3 +111,18 @@ func resumerHTTP(texte string) string {
 	return lignes[0]
 }
 
+// propre enleve les caracteres bizarres (un service peut envoyer n'importe quoi)
+func propre(texte string) string {
+	texte, _, _ = strings.Cut(strings.TrimSpace(texte), "\n")
+	texte = strings.Map(func(r rune) rune {
+		if unicode.IsPrint(r) && r != unicode.ReplacementChar {
+			return r
+		}
+		return -1
+	}, texte)
+	lettres := []rune(texte)
+	if len(lettres) > 48 {
+		return string(lettres[:47]) + "…"
+	}
+	return texte
+}
