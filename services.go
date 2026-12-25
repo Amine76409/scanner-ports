@@ -21,4 +21,5 @@ var services = map[int]Service{
 	445:   {"SMB (partage Windows)", "À ne jamais ouvrir sur Internet."},
 	465:   {"SMTP chiffré", ""},
 	587:   {"SMTP (envoi)", ""},
+	631:   {"Imprimante (IPP)", ""},
 }
