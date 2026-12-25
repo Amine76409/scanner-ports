@@ -35,3 +35,26 @@ func TestCible(t *testing.T) {
 	}
 }
 
+func TestTrouveUnPortOuvert(t *testing.T) {
+	// on ouvre un vrai port qui dit bonjour
+	serveur, err := net.Listen("tcp", "127.0.0.1:0")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer serveur.Close()
+	go func() {
+		for {
+			c, err := serveur.Accept()
+			if err != nil {
+				return
+			}
+			fmt.Fprint(c, "BONJOUR 1.0\x1b[31m\r\n") // avec un code couleur piege
+			c.Close()
+		}
+	}()
+	port := serveur.Addr().(*net.TCPAddr).Port
+	r := scanner("127.0.0.1", []int{port}, 10, time.Second, func(int, int) {})
+	if len(r) != 1 || r[0].Reponse != "BONJOUR 1.0[31m" {
+		t.Errorf("mauvais résultat : %+v", r)
+	}
+}
