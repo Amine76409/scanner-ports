@@ -93,3 +93,10 @@ func tester(ip string, port int, attente time.Duration) (Resultat, bool) {
 	return r, true
 }
 
+func lire(c net.Conn, attente time.Duration) string {
+	c.SetReadDeadline(time.Now().Add(attente))
+	tampon := make([]byte, 1024)
+	n, _ := c.Read(tampon)
+	return string(tampon[:n])
+}
+
