@@ -13,4 +13,5 @@ var services = map[int]Service{
 	80:    {"HTTP (web)", ""},
 	110:   {"POP3 (mail)", ""},
 	111:   {"RPC", ""},
+	135:   {"RPC Windows", ""},
 }
