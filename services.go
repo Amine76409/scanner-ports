@@ -8,4 +8,5 @@ var services = map[int]Service{
 	21:    {"FTP", "Mots de passe envoyés en clair : préfère SFTP."},
 	22:    {"SSH", "Utilise des clés plutôt qu'un mot de passe."},
 	23:    {"Telnet", "Rien n'est chiffré : à couper, utilise SSH."},
+	25:    {"SMTP (mail)", ""},
 }
