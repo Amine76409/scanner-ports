@@ -14,4 +14,6 @@ var services = map[int]Service{
 	110:   {"POP3 (mail)", ""},
 	111:   {"RPC", ""},
 	135:   {"RPC Windows", ""},
+	139:   {"NetBIOS", ""},
+	143:   {"IMAP (mail)", ""},
 }
