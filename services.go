@@ -9,4 +9,5 @@ var services = map[int]Service{
 	22:    {"SSH", "Utilise des clés plutôt qu'un mot de passe."},
 	23:    {"Telnet", "Rien n'est chiffré : à couper, utilise SSH."},
 	25:    {"SMTP (mail)", ""},
+	53:    {"DNS", ""},
 }
