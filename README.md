@@ -18,3 +18,10 @@ go run . -ports tous -ouvriers 500 -json resultat.json
 | `-attente` | temps max par port | `500ms` |
 | `-json` | fichier de sortie | aucun |
 
+## Tests
+
+```
+go test
+```
+
+Le scanner refuse les adresses Internet. Utilise-le seulement sur tes machines, ou avec l'accord du propriétaire.
