@@ -28,4 +28,5 @@ var services = map[int]Service{
 	1521:  {"Oracle", "Une base de données doit rester en local."},
 	2375:  {"Docker", "Sans mot de passe, c'est un accès total à la machine."},
 	3000:  {"Serveur de dev", ""},
+	3306:  {"MySQL", "Une base de données doit rester en local."},
 }
